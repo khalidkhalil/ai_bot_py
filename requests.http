@@ -1,0 +1,57 @@
+### Variables
+@baseUrl = http://localhost:8100
+@authToken = SERVICE_SECRET_KEY
+
+### 1. Health Check - Check if the service is running
+GET {{baseUrl}}/health
+
+###
+
+### 2. Chat - Send a message to the AI agent (Arabic)
+POST {{baseUrl}}/chat
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+{
+  "message": "هاتلي بيانات الشحنة دي كلها",
+  "session_id": "test-session-123",
+  "user_id": 1,
+  "user_type": "admin",
+  "language": "ar"
+}
+
+###
+
+### 3. Chat - English message example
+POST {{baseUrl}}/chat
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+{
+  "message": "What was the last shipment created in the system?",
+  "session_id": "test-session-123",
+  "user_id": 1,
+  "user_type": "customer",
+  "language": "en"
+}
+
+###
+
+### 4. Schema Refresh - Re-extract database schema
+POST {{baseUrl}}/schema/refresh
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+###
+
+### 5. Get Memory - Retrieve conversation history for a session
+GET {{baseUrl}}/memory/test-session-123
+Authorization: Bearer {{authToken}}
+
+###
+
+### 6. Clear Memory - Delete conversation history for a session
+DELETE {{baseUrl}}/memory/test-session-123
+Authorization: Bearer {{authToken}}
+
+###
